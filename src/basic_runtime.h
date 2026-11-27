@@ -32,7 +32,7 @@ typedef struct {
 typedef char BasicRunResult_size_check[(sizeof(BasicRunResult)==40)?1:-1];
 
 enum { BASIC_WRAPPER_OK=0, BASIC_BAD_INPUT=-1, BASIC_WRONG_OS=-2,
-       BASIC_WORKSPACE_CHANGED=-3, BASIC_BUSY=-4 };
+       BASIC_WORKSPACE_CHANGED=-3, BASIC_BUSY=-4, BASIC_HEAP_STATE=-5 };
 
 int basic_os_supported(void);
 int basic_runtime_active(void);

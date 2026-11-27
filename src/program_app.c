@@ -85,6 +85,16 @@ static void notice(const char *title,int status){notice_kind(title,status,1);}
 static void information(const char *title){notice_kind(title,0,0);}
 static int confirm(const char *title)
 {static const char *const choices[]={"Cancel","Delete"};return popup(title,choices,2)==102;}
+static void restore_cursor_position(uint32_t column,uint32_t row)
+{
+    CW_TextCursor_Enable(0);
+    /* Native applications can leave coordinates outside the text grid.
+     * Restore their saved shadow values when the grid setter rejects them. */
+    if(!CW_TextCursor_SetPosition((int)column,(int)row)){
+        *(volatile uint32_t *)(uintptr_t)0x8c04dd40=column;
+        *(volatile uint32_t *)(uintptr_t)0x8c04dd44=row;
+    }
+}
 static int input(const char *title,uint8_t *text,size_t capacity,int hidden)
 {
     BasicTokenBuffer b={text,capacity,0,0};int key,code,rc,accepted=0;
@@ -121,7 +131,7 @@ static int input(const char *title,uint8_t *text,size_t capacity,int hidden)
         if(key==30068)code=basic_character_select();
         if(code>0&&(code<0x7530||key==30068)&&code!=13&&code!=12){rc=basic_token_insert(&b,(uint16_t)code);if(rc)notice("Input full",rc);}
     }
-    CW_TextCursor_SetPosition(cursor[0],cursor[1]);
+    restore_cursor_position(cursor[0],cursor[1]);
     CW_TextCursor_SetStyle(cursor[2]);CW_TextCursor_SetFlashControl(timer);
     CW_TextCursor_Enable(cursor[3]);return accepted;
 }
@@ -750,7 +760,16 @@ int main(int signature,void *loadinfo)
     for(n=0;n<8;n++)stack_bottom[n]=0x6badcafe;
     if((uint32_t)signature!=0x4d504d30){app_report.status=(uint32_t)BASIC_WRONG_OS;app_finished();return 1;}
     rc=basic_session_begin_mpm(&session,loadinfo);
-    if(rc){app_report.status=(uint32_t)rc;notice(rc==BASIC_WRONG_OS?"Unsupported firmware":"Cannot start",rc);app_finished();return 1;}
+    if(rc){
+        app_report.status=(uint32_t)rc;
+        if(rc==BASIC_HEAP_STATE){
+            static const Line title={0,"Memory unavailable"};
+            static const Line body[]={{0,"Open Calculate,"},{0,"then try again."}};
+            static const char *const choices[]={"OK"};
+            popup_lines(&title,body,2,choices,1,0x110);
+        }else notice(rc==BASIC_WRONG_OS?"Unsupported firmware":"Cannot start",rc);
+        app_finished();return 1;
+    }
     saved_color=CW_Bdisp_IsColorEnabled();
     CW_Bdisp_EnableColor(1);
     saved_flags=CW_Bkey_GetAllFlags();
@@ -815,7 +834,7 @@ int main(int signature,void *loadinfo)
     CW_SetSetupSetting(0x17,saved17);
     CW_SetSetupSetting(0x15,saved15);
     CW_Bkey_SetAllFlags(saved_flags);
-    CW_TextCursor_SetPosition(saved_cursor[0],saved_cursor[1]);
+    restore_cursor_position(saved_cursor[0],saved_cursor[1]);
     CW_TextCursor_SetStyle(saved_cursor[2]);
     CW_TextCursor_Enable(saved_cursor[3]);
     CW_TextCursor_SetFlashControl(saved_cursor_timer);

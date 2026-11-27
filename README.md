@@ -67,6 +67,8 @@ CW_Bdisp_PutDisp_DD();
 
 Catalog 从设备固件生成，并缓存到存储空间中的 `PRGMCAT.dat`；词条显示使用系统 token 名称。缓存失效或不存在时会重新生成。
 
+从 Python 返回后，如果启动时提示 `Memory unavailable`，请先打开内置 Calculate 应用，再重新启动 Program100。
+
 ## 来源与许可
 
 系统接口、兼容性行为及资源来源见 [NOTICES.md](NOTICES.md)。本工程采用 [MIT 许可证](LICENSE)。

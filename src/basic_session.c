@@ -48,6 +48,9 @@ int basic_session_begin_mpm(BasicSession *s,const uint32_t *info)
     {uintptr_t advertised=start,heap_end,heap_break=*(volatile uint32_t *)(uintptr_t)0x8c0a04cc;int heap_class=CW_GetHeapAllocationClass(),rc;
      heap_end=heap_class==(int)*(volatile uint16_t *)(uintptr_t)0x8c0afe28?0x8c4f0000u:0x8c240000u;
      if(heap_break<0x8c1e0000u||heap_break>0x8d000000u)return BASIC_BAD_INPUT;
+     /* The loader can leave Python's heap above the current allocator limit.
+      * A native app switch repairs this state; reject before using the arena. */
+     if(heap_break>heap_end)return BASIC_HEAP_STATE;
      if(start<heap_end)start=heap_end;
      if(start<heap_break)start=heap_break;
      rc=begin_area(s,start,end);
