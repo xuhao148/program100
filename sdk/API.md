@@ -1,0 +1,112 @@
+# Program100 系统接口
+
+原地与运行时绑定入口分开记录。声明见 `include/cw/program_api.h`。
+
+| 名称 | 入口 |
+| --- | --- |
+| `CW_BasicEditor_InitializeLayout` | OS 2.00 `0x802B7702` |
+| `CW_BasicEditor_ReleaseLayout` | OS 2.00 `0x802B7AC8` |
+| `CW_BasicOutput_Draw` | OS 2.00 `0x802B844A` |
+| `CW_BasicOutput_Initialize` | OS 2.00 `0x802B8402` |
+| `CW_BasicResult_SetError` | OS 2.00 `0x80337AE4` |
+| `CW_Basic_LoadText` | OS 2.00 `0x802A53DC` |
+| `CW_Basic_SaveText` | OS 2.00 `0x802A53F8` |
+| `CW_Basic_SetGridViewActive` | OS 2.00 `0x8033E3BA` |
+| `CW_Bdisp_EnableColor` | OS 2.00 `0x80073DCE` |
+| `CW_Bdisp_IsColorEnabled` | OS 2.00 `0x80073E14` |
+| `CW_Bdisp_PutDisp_DD` | OS 2.00 `0x8007A2D4` |
+| `CW_Bdisp_WriteGraphVRAM_WB` | OS 2.00 `0x8007AC3C` |
+| `CW_Bfile_CloseFile_OS` | OS 2.00 `0x80333A4E` |
+| `CW_Bfile_CreateEntry_OS` | OS 2.00 `0x80333EF0` |
+| `CW_Bfile_DeleteEntry` | OS 2.00 `0x80334212` |
+| `CW_Bfile_FindClose` | OS 2.00 `0x80334950` |
+| `CW_Bfile_FindFirst` | OS 2.00 `0x803345C8` |
+| `CW_Bfile_FindNext` | OS 2.00 `0x80334846` |
+| `CW_Bfile_GetFileSize_OS` | OS 2.00 `0x80333B04` |
+| `CW_Bfile_NameToStr_ncpy` | OS 2.00 `0x803358A6` |
+| `CW_Bfile_OpenFile_OS` | OS 2.00 `0x803338D0` |
+| `CW_Bfile_ReadFile_OS` | OS 2.00 `0x80333DC2` |
+| `CW_Bfile_RenameEntry` | OS 2.00 `0x803341C2` |
+| `CW_Bfile_SeekFile_OS` | OS 2.00 `0x80333C6C` |
+| `CW_Bfile_StrToName_ncpy` | OS 2.00 `0x803358EC` |
+| `CW_Bfile_WriteFile_OS` | OS 2.00 `0x80333F9E` |
+| `CW_Bkey_ClearEventQueue` | OS 2.00 `0x80238D04` |
+| `CW_Bkey_GetAllFlags` | OS 2.00 `0x801D2AD4` |
+| `CW_Bkey_SetAllFlags` | OS 2.00 `0x801D2ADA` |
+| `CW_Bkey_SetModifierState` | OS 2.00 `0x801D2B34` |
+| `CW_Capture_BuildPath` | OS 2.00 `0x802957B4` |
+| `CW_Capture_Decode` | OS 2.00 `0x802966C0` |
+| `CW_Capture_DrawDecoded` | OS 2.00 `0x802955EC` |
+| `CW_Capture_ReadHeader` | OS 2.00 `0x80296484` |
+| `CW_Capture_ReadImageInfo` | OS 2.00 `0x80296612` |
+| `CW_Capture_Recall` | OS 2.00 `0x80295688` |
+| `CW_ClearStatusContent` | OS 2.00 `0x80331C74` |
+| `CW_ConvertResultFraction` | OS 2.00 `0x80072D74` |
+| `CW_DefineStatusAreaFlags` | OS 2.00 `0x8007C058` |
+| `CW_DefineStatusMessage` | OS 2.00 `0x80331ABA` |
+| `CW_DisplayStatusArea` | OS 2.00 `0x80331CE0` |
+| `CW_DrawProgramHeader` | OS 2.00 `0x802AA278` |
+| `CW_DynamicGraph_AnalyzeVariables` | OS 2.00 `0x8013D17C` |
+| `CW_DynamicGraph_LoadSettings` | OS 2.00 `0x8013D3E6` |
+| `CW_DynamicGraph_PrepareFrames` | OS 2.00 `0x8013D064` |
+| `CW_DynamicGraph_SaveSettings` | OS 2.00 `0x8013D35C` |
+| `CW_EnableStatusArea` | OS 2.00 `0x8007C032` |
+| `CW_FormatBasicResult` | OS 2.00 `0x800721EA` |
+| `CW_FormatValueForGrid` | OS 2.00 `0x80071F48` |
+| `CW_GetBuiltinMessage` | OS 2.00 `0x802394BC` |
+| `CW_GetHeapAllocationClass` | OS 2.00 `0x80251B98` |
+| `CW_GetKey` | OS 2.00 `0x801D2BBA` |
+| `CW_GetKeyWait` | OS 2.00 `0x802382FE` |
+| `CW_GetSetupSetting` | OS 2.00 `0x8005BF5C` |
+| `CW_GetVRAMAddress` | OS 2.00 `0x8007569E` |
+| `CW_GraphDisplayStateControl` | OS 2.00 `0x80115C9C` |
+| `CW_Graph_RequestLowColorDisplay` | OS 2.00 `0x80115D26` |
+| `CW_Graph_SetAuxiliaryBuffer` | OS 2.00 `0x801EC674` |
+| `CW_Graph_SetMainBuffer` | OS 2.00 `0x801EC686` |
+| `CW_Graph_SetSecondaryBuffer` | OS 2.00 `0x801EC6A2` |
+| `CW_IsLeadByte` | OS 2.00 `0x802293DC` |
+| `CW_MCSDelVar2` | OS 2.00 `0x8025BB3C` |
+| `CW_MCS_CreateDirectory` | OS 2.00 `0x8025B166` |
+| `CW_MCS_DeleteItemBytes` | OS 2.00 `0x8025A30E` |
+| `CW_MCS_FindDirectory` | OS 2.00 `0x80258F96` |
+| `CW_MCS_FindItem` | OS 2.00 `0x8025926E` |
+| `CW_MCS_InsertItemBytes` | OS 2.00 `0x80259FBE` |
+| `CW_MCS_RenameItem` | OS 2.00 `0x80259D88` |
+| `CW_MCS_WriteItem` | OS 2.00 `0x80259388` |
+| `CW_MCS_WriteItemBytes` | OS 2.00 `0x8025A260` |
+| `CW_MatrixGrid_Draw` | OS 2.00 `0x80256152` |
+| `CW_MatrixGrid_HandleKey` | OS 2.00 `0x802554DE` |
+| `CW_Matrix_GetDimensions` | OS 2.00 `0x80257056` |
+| `CW_Matrix_GetElement` | OS 2.00 `0x80257196` |
+| `CW_Number_FromDecimalString` | OS 2.00 `0x80095318` |
+| `CW_OpCodeToStr` | OS 2.00 `0x80236B78` |
+| `CW_PrintCXY` | OS 2.00 `0x80076BB4` |
+| `CW_PrintTokenString` | OS 2.00 `0x802A5B10` |
+| `CW_Print_OS` | OS 2.00 `0x80075ACC` |
+| `CW_ProgressBar2` | OS 2.00 `0x8029A518` |
+| `CW_RestoreStatusAreaFlags` | OS 2.00 `0x8007C058` |
+| `CW_RunPopupMenu` | OS 2.00 `0x802A0D38` |
+| `CW_Runtime_BasicExecute` | 运行时 base + `0x2FD2` |
+| `CW_Runtime_DynamicGraphPlay` | 运行时 base + `0x9C778` |
+| `CW_Runtime_ListResultView` | 运行时 base + `0x916A4` |
+| `CW_Runtime_StatisticsResultView` | 运行时 base + `0x210BC` |
+| `CW_ScrollbarKnob` | OS 2.00 `0x802D9F9E` |
+| `CW_SetSetupSetting` | OS 2.00 `0x8005BF66` |
+| `CW_SetStatusAreaFlags` | OS 2.00 `0x80331A18` |
+| `CW_ShiftResultEngineering` | OS 2.00 `0x80073496` |
+| `CW_StatusGlyphControl` | OS 2.00 `0x8007C19A` |
+| `CW_StatusGlyph_Set` | OS 2.00 `0x8007C19A` |
+| `CW_StatusMessageControl` | OS 2.00 `0x8007C0D6` |
+| `CW_StatusMessage_Set` | OS 2.00 `0x8007C0D6` |
+| `CW_TextCursor_Enable` | OS 2.00 `0x80075A10` |
+| `CW_TextCursor_GetState` | OS 2.00 `0x80075A22` |
+| `CW_TextCursor_SetFlashControl` | OS 2.00 `0x80075A1C` |
+| `CW_TextCursor_SetPosition` | OS 2.00 `0x800759B0` |
+| `CW_TextCursor_SetStyle` | OS 2.00 `0x800759E2` |
+| `CW_ToggleResultFractionDecimal` | OS 2.00 `0x80073264` |
+| `CW_Vector_GetDimensions` | OS 2.00 `0x80257050` |
+| `CW_Vector_GetElement` | OS 2.00 `0x80257184` |
+| `CW_locate_OS` | OS 2.00 `0x802A5434` |
+| `CW_sys_free` | OS 2.00 `0x803664D4` |
+| `CW_sys_malloc` | OS 2.00 `0x80366708` |
+| `CW_sys_realloc` | OS 2.00 `0x803672C8` |

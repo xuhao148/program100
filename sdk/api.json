@@ -1,0 +1,535 @@
+[
+  {
+    "name": "CW_BasicEditor_InitializeLayout",
+    "type": "int(*)(void *,int *,const uint8_t *,unsigned,int)",
+    "address": 2150332162
+  },
+  {
+    "name": "CW_BasicEditor_ReleaseLayout",
+    "type": "void(*)(void *)",
+    "address": 2150333128
+  },
+  {
+    "name": "CW_BasicOutput_Draw",
+    "type": "void(*)(void *)",
+    "address": 2150335562
+  },
+  {
+    "name": "CW_BasicOutput_Initialize",
+    "type": "void(*)(void *,int)",
+    "address": 2150335490
+  },
+  {
+    "name": "CW_BasicResult_SetError",
+    "type": "int(*)(int,void *)",
+    "address": 2150857444
+  },
+  {
+    "name": "CW_Basic_LoadText",
+    "type": "int(*)(const uint16_t *,uint8_t *,int,int *,void(*)(int,int),int *)",
+    "address": 2150257628
+  },
+  {
+    "name": "CW_Basic_SaveText",
+    "type": "int(*)(const uint16_t *,const uint8_t *,int,int *,void(*)(int,int),int)",
+    "address": 2150257656
+  },
+  {
+    "name": "CW_Basic_SetGridViewActive",
+    "type": "void(*)(int)",
+    "address": 2150884282
+  },
+  {
+    "name": "CW_Bdisp_EnableColor",
+    "type": "void(*)(int)",
+    "address": 2147958222
+  },
+  {
+    "name": "CW_Bdisp_IsColorEnabled",
+    "type": "int(*)(void)",
+    "address": 2147958292
+  },
+  {
+    "name": "CW_Bdisp_PutDisp_DD",
+    "type": "void(*)(void)",
+    "address": 2147984084
+  },
+  {
+    "name": "CW_Bdisp_WriteGraphVRAM_WB",
+    "type": "void(*)(const void *)",
+    "address": 2147986492
+  },
+  {
+    "name": "CW_Bfile_CloseFile_OS",
+    "type": "int(*)(int)",
+    "address": 2150840910
+  },
+  {
+    "name": "CW_Bfile_CreateEntry_OS",
+    "type": "int(*)(const uint16_t *,int,uint32_t *)",
+    "address": 2150842096
+  },
+  {
+    "name": "CW_Bfile_DeleteEntry",
+    "type": "int(*)(const uint16_t *)",
+    "address": 2150842898
+  },
+  {
+    "name": "CW_Bfile_FindClose",
+    "type": "int(*)(int)",
+    "address": 2150844752
+  },
+  {
+    "name": "CW_Bfile_FindFirst",
+    "type": "int(*)(const uint16_t *,int *,uint16_t *,void *)",
+    "address": 2150843848
+  },
+  {
+    "name": "CW_Bfile_FindNext",
+    "type": "int(*)(int,uint16_t *,void *)",
+    "address": 2150844486
+  },
+  {
+    "name": "CW_Bfile_GetFileSize_OS",
+    "type": "int(*)(int)",
+    "address": 2150841092
+  },
+  {
+    "name": "CW_Bfile_NameToStr_ncpy",
+    "type": "void(*)(char *,const uint16_t *,uint32_t)",
+    "address": 2150848678
+  },
+  {
+    "name": "CW_Bfile_OpenFile_OS",
+    "type": "int(*)(const uint16_t *,int,int)",
+    "address": 2150840528
+  },
+  {
+    "name": "CW_Bfile_ReadFile_OS",
+    "type": "int(*)(int,void *,int,int)",
+    "address": 2150841794
+  },
+  {
+    "name": "CW_Bfile_RenameEntry",
+    "type": "int(*)(const uint16_t *,const uint16_t *)",
+    "address": 2150842818
+  },
+  {
+    "name": "CW_Bfile_SeekFile_OS",
+    "type": "int(*)(int,int)",
+    "address": 2150841452
+  },
+  {
+    "name": "CW_Bfile_StrToName_ncpy",
+    "type": "void(*)(uint16_t *,const char *,uint32_t)",
+    "address": 2150848748
+  },
+  {
+    "name": "CW_Bfile_WriteFile_OS",
+    "type": "int(*)(int,const void *,int)",
+    "address": 2150842270
+  },
+  {
+    "name": "CW_Bkey_ClearEventQueue",
+    "type": "void(*)(void)",
+    "address": 2149813508
+  },
+  {
+    "name": "CW_Bkey_GetAllFlags",
+    "type": "int(*)(void)",
+    "address": 2149395156
+  },
+  {
+    "name": "CW_Bkey_SetAllFlags",
+    "type": "void(*)(int)",
+    "address": 2149395162
+  },
+  {
+    "name": "CW_Bkey_SetModifierState",
+    "type": "void(*)(int)",
+    "address": 2149395252
+  },
+  {
+    "name": "CW_Capture_BuildPath",
+    "type": "void *(*)(int,int,void *,int)",
+    "address": 2150193076
+  },
+  {
+    "name": "CW_Capture_Decode",
+    "type": "int(*)(int,void *)",
+    "address": 2150196928
+  },
+  {
+    "name": "CW_Capture_DrawDecoded",
+    "type": "void(*)(int,void *)",
+    "address": 2150192620
+  },
+  {
+    "name": "CW_Capture_ReadHeader",
+    "type": "int(*)(int,void *)",
+    "address": 2150196356
+  },
+  {
+    "name": "CW_Capture_ReadImageInfo",
+    "type": "int(*)(int,void *)",
+    "address": 2150196754
+  },
+  {
+    "name": "CW_Capture_Recall",
+    "type": "int(*)(int)",
+    "address": 2150192776
+  },
+  {
+    "name": "CW_ClearStatusContent",
+    "type": "void(*)(int)",
+    "address": 2150833268
+  },
+  {
+    "name": "CW_ConvertResultFraction",
+    "type": "void(*)(const void *,char *,uint8_t *,int)",
+    "address": 2147954036
+  },
+  {
+    "name": "CW_DefineStatusAreaFlags",
+    "type": "uint32_t(*)(int,uint32_t,void *,void *)",
+    "address": 2147991640
+  },
+  {
+    "name": "CW_DefineStatusMessage",
+    "type": "void(*)(const char *,int,int,int)",
+    "address": 2150832826
+  },
+  {
+    "name": "CW_DisplayStatusArea",
+    "type": "void(*)(void)",
+    "address": 2150833376
+  },
+  {
+    "name": "CW_DrawProgramHeader",
+    "type": "void(*)(const char *,int)",
+    "address": 2150277752
+  },
+  {
+    "name": "CW_DynamicGraph_AnalyzeVariables",
+    "type": "int(*)(void *,int *)",
+    "address": 2148782460
+  },
+  {
+    "name": "CW_DynamicGraph_LoadSettings",
+    "type": "int(*)(void *)",
+    "address": 2148783078
+  },
+  {
+    "name": "CW_DynamicGraph_PrepareFrames",
+    "type": "void **(*)(void *,int *,int *)",
+    "address": 2148782180
+  },
+  {
+    "name": "CW_DynamicGraph_SaveSettings",
+    "type": "int(*)(void *)",
+    "address": 2148782940
+  },
+  {
+    "name": "CW_EnableStatusArea",
+    "type": "int(*)(int)",
+    "address": 2147991602
+  },
+  {
+    "name": "CW_FormatBasicResult",
+    "type": "void *(*)(const void *,char *,int *,uint8_t *)",
+    "address": 2147951082
+  },
+  {
+    "name": "CW_FormatValueForGrid",
+    "type": "void(*)(const void *,char *,uint8_t *)",
+    "address": 2147950408
+  },
+  {
+    "name": "CW_GetBuiltinMessage",
+    "type": "int(*)(int,const char **,int,uint16_t *)",
+    "address": 2149815484
+  },
+  {
+    "name": "CW_GetHeapAllocationClass",
+    "type": "int(*)(void)",
+    "address": 2149915544
+  },
+  {
+    "name": "CW_GetKey",
+    "type": "int(*)(int *)",
+    "address": 2149395386
+  },
+  {
+    "name": "CW_GetKeyWait",
+    "type": "int(*)(int *,int *,int,int,int,uint16_t *)",
+    "address": 2149810942
+  },
+  {
+    "name": "CW_GetSetupSetting",
+    "type": "int(*)(int)",
+    "address": 2147860316
+  },
+  {
+    "name": "CW_GetVRAMAddress",
+    "type": "void *(*)(void)",
+    "address": 2147964574
+  },
+  {
+    "name": "CW_GraphDisplayStateControl",
+    "type": "int(*)(int,int)",
+    "address": 2148621468
+  },
+  {
+    "name": "CW_Graph_RequestLowColorDisplay",
+    "type": "void(*)(int)",
+    "address": 2148621606
+  },
+  {
+    "name": "CW_Graph_SetAuxiliaryBuffer",
+    "type": "void(*)(void *)",
+    "address": 2149500532
+  },
+  {
+    "name": "CW_Graph_SetMainBuffer",
+    "type": "void(*)(void *)",
+    "address": 2149500550
+  },
+  {
+    "name": "CW_Graph_SetSecondaryBuffer",
+    "type": "void(*)(void *)",
+    "address": 2149500578
+  },
+  {
+    "name": "CW_IsLeadByte",
+    "type": "int(*)(int)",
+    "address": 2149749724
+  },
+  {
+    "name": "CW_MCSDelVar2",
+    "type": "int(*)(const uint8_t *,const uint8_t *)",
+    "address": 2149956412
+  },
+  {
+    "name": "CW_MCS_CreateDirectory",
+    "type": "int(*)(const uint8_t *)",
+    "address": 2149953894
+  },
+  {
+    "name": "CW_MCS_DeleteItemBytes",
+    "type": "int(*)(const uint8_t *,const uint8_t *,uint32_t,uint32_t)",
+    "address": 2149950222
+  },
+  {
+    "name": "CW_MCS_FindDirectory",
+    "type": "int(*)(const uint8_t *,void *,uint8_t *)",
+    "address": 2149945238
+  },
+  {
+    "name": "CW_MCS_FindItem",
+    "type": "int(*)(const uint8_t *,const uint8_t *,uint8_t *,void *,uint8_t **,uint32_t *)",
+    "address": 2149945966
+  },
+  {
+    "name": "CW_MCS_InsertItemBytes",
+    "type": "int(*)(const uint8_t *,const uint8_t *,uint32_t,uint32_t,int)",
+    "address": 2149949374
+  },
+  {
+    "name": "CW_MCS_RenameItem",
+    "type": "int(*)(const uint8_t *,const uint8_t *,const uint8_t *)",
+    "address": 2149948808
+  },
+  {
+    "name": "CW_MCS_WriteItem",
+    "type": "int(*)(const uint8_t *,const uint8_t *,int,uint32_t,const void *)",
+    "address": 2149946248
+  },
+  {
+    "name": "CW_MCS_WriteItemBytes",
+    "type": "int(*)(const uint8_t *,const uint8_t *,uint32_t,uint32_t,const void *)",
+    "address": 2149950048
+  },
+  {
+    "name": "CW_MatrixGrid_Draw",
+    "type": "void(*)(int,void *,const char *)",
+    "address": 2149933394
+  },
+  {
+    "name": "CW_MatrixGrid_HandleKey",
+    "type": "void(*)(void *,int,const char *)",
+    "address": 2149930206
+  },
+  {
+    "name": "CW_Matrix_GetDimensions",
+    "type": "int(*)(int,int *,int *)",
+    "address": 2149937238
+  },
+  {
+    "name": "CW_Matrix_GetElement",
+    "type": "int(*)(int,int,int,void *)",
+    "address": 2149937558
+  },
+  {
+    "name": "CW_Number_FromDecimalString",
+    "type": "void(*)(const char *,void *)",
+    "address": 2148094744
+  },
+  {
+    "name": "CW_OpCodeToStr",
+    "type": "void(*)(int,char *)",
+    "address": 2149804920
+  },
+  {
+    "name": "CW_PrintCXY",
+    "type": "int(*)(int,int,const char *,int,int,int,int,int,int)",
+    "address": 2147969972
+  },
+  {
+    "name": "CW_PrintTokenString",
+    "type": "void(*)(const char *,int)",
+    "address": 2150259472
+  },
+  {
+    "name": "CW_Print_OS",
+    "type": "void(*)(const char *,int,int)",
+    "address": 2147965644
+  },
+  {
+    "name": "CW_ProgressBar2",
+    "type": "void(*)(const unsigned char *,int,int)",
+    "address": 2150212888
+  },
+  {
+    "name": "CW_RestoreStatusAreaFlags",
+    "type": "uint32_t(*)(int,uint32_t,const void *,const void *)",
+    "address": 2147991640,
+    "note": "Use mode 3 only: restore flags and read the supplied state bytes."
+  },
+  {
+    "name": "CW_RunPopupMenu",
+    "type": "int(*)(const void *)",
+    "address": 2150239544
+  },
+  {
+    "name": "CW_Runtime_BasicExecute",
+    "type": "int(*)(uint8_t **,int,void *,void *)",
+    "runtime_offset": 12242
+  },
+  {
+    "name": "CW_Runtime_DynamicGraphPlay",
+    "type": "int(*)(int,int,void *,void **)",
+    "runtime_offset": 640888
+  },
+  {
+    "name": "CW_Runtime_ListResultView",
+    "type": "int(*)(int,int,int *)",
+    "runtime_offset": 595620
+  },
+  {
+    "name": "CW_Runtime_StatisticsResultView",
+    "type": "int(*)(int,int *)",
+    "runtime_offset": 135356
+  },
+  {
+    "name": "CW_ScrollbarKnob",
+    "type": "int(*)(const void *)",
+    "address": 2150473630
+  },
+  {
+    "name": "CW_SetSetupSetting",
+    "type": "void(*)(int,int)",
+    "address": 2147860326
+  },
+  {
+    "name": "CW_SetStatusAreaFlags",
+    "type": "uint32_t(*)(uint32_t,int)",
+    "address": 2150832664
+  },
+  {
+    "name": "CW_ShiftResultEngineering",
+    "type": "void(*)(const void *,char *,int,uint8_t *)",
+    "address": 2147955862
+  },
+  {
+    "name": "CW_StatusGlyphControl",
+    "type": "int(*)(int,int,void *)",
+    "address": 2147991962
+  },
+  {
+    "name": "CW_StatusGlyph_Set",
+    "type": "int(*)(int,int,const void *)",
+    "address": 2147991962,
+    "note": "Use mode 2 only: restore glyph metadata from the supplied buffer."
+  },
+  {
+    "name": "CW_StatusMessageControl",
+    "type": "const char *(*)(int,const char *,void *)",
+    "address": 2147991766
+  },
+  {
+    "name": "CW_StatusMessage_Set",
+    "type": "const char *(*)(int,const char *,const void *)",
+    "address": 2147991766,
+    "note": "Use mode 2 only: restore the supplied message and format metadata."
+  },
+  {
+    "name": "CW_TextCursor_Enable",
+    "type": "void(*)(int)",
+    "address": 2147965456
+  },
+  {
+    "name": "CW_TextCursor_GetState",
+    "type": "int(*)(void *)",
+    "address": 2147965474
+  },
+  {
+    "name": "CW_TextCursor_SetFlashControl",
+    "type": "void(*)(uint32_t)",
+    "address": 2147965468
+  },
+  {
+    "name": "CW_TextCursor_SetPosition",
+    "type": "int(*)(int,int)",
+    "address": 2147965360
+  },
+  {
+    "name": "CW_TextCursor_SetStyle",
+    "type": "int(*)(int)",
+    "address": 2147965410
+  },
+  {
+    "name": "CW_ToggleResultFractionDecimal",
+    "type": "void(*)(const void *,char *,uint8_t *,int)",
+    "address": 2147955300
+  },
+  {
+    "name": "CW_Vector_GetDimensions",
+    "type": "int(*)(int,int *,int *)",
+    "address": 2149937232
+  },
+  {
+    "name": "CW_Vector_GetElement",
+    "type": "int(*)(int,int,int,void *)",
+    "address": 2149937540
+  },
+  {
+    "name": "CW_locate_OS",
+    "type": "void(*)(int,int)",
+    "address": 2150257716
+  },
+  {
+    "name": "CW_sys_free",
+    "type": "void(*)(void *)",
+    "address": 2151048404
+  },
+  {
+    "name": "CW_sys_malloc",
+    "type": "void *(*)(size_t)",
+    "address": 2151048968
+  },
+  {
+    "name": "CW_sys_realloc",
+    "type": "void *(*)(void *,int)",
+    "address": 2151051976
+  }
+]
