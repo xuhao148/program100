@@ -505,9 +505,9 @@ static int home(void)
     struct {uint32_t x,y,a,b,width,height;uint8_t kind,pad[3];const void *bitmap;uint8_t options[8];uint32_t last;} row;
     size_t i;int rc;char text[64],size[16],glyph[3];static const char title[]="Program List";
     if((rc=home_refresh()))return rc;
-    /* Restore full color when returning to the list, replacing any pending
- * low-color display request. */
-    CW_GraphDisplayStateControl(3,0x10);
+    /* Restore full color and request a black frame when returning to the list,
+     * replacing any pending low-color display request. */
+    CW_GraphDisplayStateControl(3,0x11);
     CW_GraphDisplayStateControl(1,0);
     clear();
     CW_locate_OS(1,1);
