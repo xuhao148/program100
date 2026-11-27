@@ -69,6 +69,32 @@ static int popup_style(const char *title,const char *const *labels,unsigned coun
 }
 static int popup(const char *title,const char *const *labels,unsigned count)
 {return popup_style(title,labels,count,0x102);}
+int basic_command_menu(int count,const char *const *text)
+{
+    Line title;unsigned i=0,j,width;int chosen,flags;
+    uint16_t *saved;volatile uint16_t *pixels;
+    /* The interpreter supplies a title followed by one to nine options.
+     * Its label parser and jump target selection remain in the interpreter. */
+    if(count<2||count>10||!text||!text[0])return 0;
+    title.cp=0;
+    while(i<85&&text[0][i]){
+        width=CW_IsLeadByte((uint8_t)text[0][i])?2u:1u;
+        if(i+width>85||(width==2&&!text[0][i+1]))break;
+        for(j=0;j<width;j++){title.text[i]=text[0][i];i++;}
+    }
+    title.text[i]=0;
+    saved=CW_sys_malloc(384u*192u*2u);if(!saved)return 0;
+    pixels=CW_GetVRAMAddress();
+    for(i=0;i<384u*192u;i++)saved[i]=pixels[24u*384u+i];
+    flags=CW_Bkey_GetAllFlags();
+    chosen=popup_lines(&title,0,0,text+1,(unsigned)count-1,0x102);
+    CW_Bkey_SetAllFlags(flags);
+    for(i=0;i<384u*192u;i++)pixels[24u*384u+i]=saved[i];
+    CW_sys_free(saved);push();
+    if(chosen>=101&&chosen<100+count)return chosen-100;
+    /* The native popup reports both BACK and AC as cancellation. */
+    return 0;
+}
 int basic_result_key(void){return getkey();}
 int basic_result_menu(const char *title,const char *const *labels,unsigned count){return popup(title,labels,count);}
 static void notice_kind(const char *title,int status,int error)

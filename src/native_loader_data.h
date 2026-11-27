@@ -108,7 +108,7 @@ static const struct NativeRegion { uint32_t source, offset, size, crc; } native_
 {0x803382f6u,0x482f6u,0x1d6u,0xbbeb741fu},
 {0x803384e2u,0x484e2u,0x4au,0xa36f228cu},
 };
-static const uintptr_t native_hooks[]={(uintptr_t)basic_capture_render,(uintptr_t)basic_list_enter,(uintptr_t)basic_matrix_enter,(uintptr_t)basic_vector_enter,(uintptr_t)basic_graph_getkey,(uintptr_t)basic_list_getkey,(uintptr_t)basic_table_getkey,(uintptr_t)basic_stats_getkey,(uintptr_t)basic_stats_enter,(uintptr_t)basic_dynamic_enter,(uintptr_t)basic_dynamic_error};
+static const uintptr_t native_hooks[]={(uintptr_t)basic_capture_render,(uintptr_t)basic_list_enter,(uintptr_t)basic_matrix_enter,(uintptr_t)basic_vector_enter,(uintptr_t)basic_graph_getkey,(uintptr_t)basic_list_getkey,(uintptr_t)basic_table_getkey,(uintptr_t)basic_stats_getkey,(uintptr_t)basic_stats_enter,(uintptr_t)basic_dynamic_enter,(uintptr_t)basic_dynamic_error,(uintptr_t)basic_command_menu};
 static const struct NativePatch { uint32_t offset,target; } native_patches[]={
 {0x58c20u,0x4550u},
 {0x58e7cu,0x47ae4u},
@@ -120,6 +120,7 @@ static const struct NativePatch { uint32_t offset,target; } native_patches[]={
 {0x59e00u,0x4550u},
 {0x59e0cu,0x58b2cu},
 {0x5a030u,0x47ae4u},
+{0x5a034u,0x8000000bu},
 {0x5a2f8u,0x4550u},
 {0x5a2fcu,0x589e4u},
 {0x5a300u,0x58b2cu},

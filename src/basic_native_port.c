@@ -13,6 +13,7 @@ int basic_dynamic_enter(int,void *,int *);
 void basic_dynamic_error(int);
 int basic_capture_render(int);
 int basic_list_enter(int,int,int *);
+int basic_command_menu(int,const char *const *);
 #include "native_loader_data.h"
 static uintptr_t native_base;
 /* Runtime allocation diagnostics: base, size, end, state and relocation counts. */
