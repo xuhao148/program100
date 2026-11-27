@@ -14,4 +14,6 @@ typedef struct {
 int basic_session_begin(BasicSession *session);
 int basic_session_begin_mpm(BasicSession *session,const uint32_t *loadinfo);
 int basic_session_end(BasicSession *session);
+int basic_screen_save(void);
+void basic_screen_restore(void);
 #endif

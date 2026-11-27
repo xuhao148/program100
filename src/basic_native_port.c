@@ -1,4 +1,4 @@
-#include "basic_runtime.h"
+#include "basic_session.h"
 #include "cw/program_api.h"
 /* Copy the supported OS 2.00 fragments into the loader-provided arena.
  * The source tree contains relocation metadata rather than firmware payloads. */
@@ -211,17 +211,13 @@ static int graph_tools(void)
 }
 int basic_graph_getkey(int *out)
 {
-    int status,key,chosen;unsigned i;uint16_t *saved;
-    volatile uint16_t *v=CW_GetVRAMAddress();
+    int status,key,chosen;
     for(;;){
         status=CW_GetKey(&key);if(status)return status;
         if(key!=30068){*out=key;return 0;}
-        saved=CW_sys_malloc(384u*192u*2u);
-        if(!saved)return 1;
-        for(i=0;i<384u*192u;i++)saved[i]=v[24u*384u+i];
+        if(basic_screen_save())return 1;
         chosen=graph_tools();
-        for(i=0;i<384u*192u;i++)v[24u*384u+i]=saved[i];
-        CW_sys_free(saved);CW_Bdisp_PutDisp_DD();
+        basic_screen_restore();CW_Bdisp_PutDisp_DD();
         /* Return the native action code selected by the TOOLS menu. */
         if(chosen){*out=chosen;return 0;}
     }
@@ -230,18 +226,16 @@ int basic_graph_getkey(int *out)
 static int formatted_result_getkey(int *out)
 {
     static const char *const labels[]={"Fraction / decimal","Fraction conversion","Engineering left","Engineering right"};
-    int key,status,chosen;unsigned i;uint16_t *saved;
+    int key,status,chosen;unsigned i;
     volatile uint16_t *v=CW_GetVRAMAddress();
     for(;;){
         for(i=192u*384u;i<216u*384u;i++)v[i]=0xffff;
         CW_Bdisp_PutDisp_DD();
         status=CW_GetKey(&key);if(status)return status;
         if(key!=30068){*out=key;return 0;}
-        saved=CW_sys_malloc(384u*192u*2u);if(!saved)return 1;
-        for(i=0;i<384u*192u;i++)saved[i]=v[24u*384u+i];
+        if(basic_screen_save())return 1;
         chosen=basic_result_menu("Tools",labels,4);
-        for(i=0;i<384u*192u;i++)v[24u*384u+i]=saved[i];
-        CW_sys_free(saved);CW_Bdisp_PutDisp_DD();
+        basic_screen_restore();CW_Bdisp_PutDisp_DD();
         if(chosen>=101&&chosen<=104){*out=chosen==101?30046:chosen==102?30026:chosen==103?31051:31052;return 0;}
     }
 }
@@ -259,18 +253,15 @@ int basic_stats_enter(int type,int *error)
 int basic_stats_getkey(int *out)
 {
     static const char *const choices[]={"View Window"};
-    int key,status,chosen;unsigned i;uint16_t *saved;
-    volatile uint16_t *v=CW_GetVRAMAddress();
+    int key,status,chosen;
     for(;;){
         status=CW_GetKey(&key);if(status)return status;
         if(key!=30068){*out=key;return 0;}
         /* Action 30030 opens View Window for supported statistical result types. */
         if(stats_result_type>=9&&stats_result_type<=18){
-            saved=CW_sys_malloc(384u*192u*2u);if(!saved)return 1;
-            for(i=0;i<384u*192u;i++)saved[i]=v[24u*384u+i];
+            if(basic_screen_save())return 1;
             chosen=basic_result_menu("Tools",choices,1);
-            for(i=0;i<384u*192u;i++)v[24u*384u+i]=saved[i];
-            CW_sys_free(saved);CW_Bdisp_PutDisp_DD();
+            basic_screen_restore();CW_Bdisp_PutDisp_DD();
             if(chosen==101){*out=30030;return 0;}
         }
     }
